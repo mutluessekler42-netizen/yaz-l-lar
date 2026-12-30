@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ortaokul Örnek Yazılı Arşivi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        header p {
+            margin-top: 0.5rem;
+            color: #bdc3c7;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            box-sizing: border-box;
+            flex: 1;
+        }
+
+        /* Ders Filtre Butonları */
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            background-color: #e0e6ed;
+            color: #2c3e50;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        /* Yazılı Kartları */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .exam-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .exam-card:hover {
+            transform: translateY(-5px);
+        }
+        .badge {
+            display: inline-block;
+            background-color: #eaf2f8;
+            color: #2980b9;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .exam-title {
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .exam-desc {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        /* Aç ve İndir Butonları */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn-view {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        .btn-view:hover {
+            background-color: #bdc3c7;
+        }
+        .btn-download {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-download:hover {
+            background-color: #219150;
+        }
+
+        /* Boş Durum Mesajı */
+        .empty-message {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            padding: 3rem 1rem;
+            display: none;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📚 Ortaokul Örnek Yazılı Arşivi</h1>
+        <p>İstediğin dersi seç, yazılı kağıdını ister incele ister indir!</p>
+    </header>
+
+    <div class="container">
+        <!-- Ortaokul Ders Filtreleri -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterExams('hepsi', this)">Tümü</button>
+            <button class="filter-btn" onclick="filterExams('matematik', this)">Matematik</button>
+            <button class="filter-btn" onclick="filterExams('turkce', this)">Türkçe</button>
+            <button class="filter-btn" onclick="filterExams('fen', this)">Fen Bilimleri</button>
+            <button class="filter-btn" onclick="filterExams('sosyal', this)">Sosyal Bilgiler</button>
+            <button class="filter-btn" onclick="filterExams('ingilizce', this)">İngilizce</button>
+        </div>
+
+        <!-- Yazılı Kartları -->
+        <div class="exam-grid" id="examContainer">
+            
+            <!-- 5. Sınıf Matematik Yazılısı -->
+            <div class="exam-card" data-ders="matematik">
+                <div>
+                    <span class="badge">Matematik • 5. Sınıf</span>
+                    <h3 class="exam-title">5. Sınıf 1. Dönem 2. Ortak Yazılı</h3>
+                    <p class="exam-desc">Doğal sayılar, dört işlem problemleri, çokgenler ve çember konularını kapsayan 5. senaryo yazılı kağıdı.</p>
+                </div>
+                <div class="btn-group">
+                    <a href="pdf/matematik-5-1-2.pdf" target="_blank" class="btn btn-view">👁️ Aç</a>
+                    <a href="pdf/matematik-5-1-2.pdf" download class="btn btn-download">⬇️ İndir</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Yazılı Yoksa Görünecek Uyarı -->
+        <div id="emptyMessage" class="empty-message">
+            📭 Bu derse ait henüz yazılı kağıdı eklenmemiş. Yakında eklenecektir!
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Ortaokul Örnek Yazılı Arşivi • Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        function filterExams(ders, btnElement) {
+            let buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            let cards = document.querySelectorAll('.exam-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                if (ders === 'hepsi' || card.getAttribute('data-ders') === ders) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            let emptyMsg = document.getElementById('emptyMessage');
+            if (visibleCount === 0) {
+                emptyMsg.style.display = 'block';
+            } else {
+                emptyMsg.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
