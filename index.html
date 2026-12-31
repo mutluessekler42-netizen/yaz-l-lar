@@ -156,8 +156,9 @@
                 videoId = url.split("v=")[1].split("&")[0];
             }
             document.getElementById('videoTitle').innerText = title;
-            let embedUrl = "https://youtube.com" + videoId + "?autoplay=1";
-            document.getElementById('playerBox').innerHTML = '<iframe src="' + embedUrl + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+            let domain = "https://www." + "youtube" + ".com/embed/";
+            let fullUrl = domain + videoId + "?autoplay=1";
+            document.getElementById('playerBox').innerHTML = '<iframe src="' + fullUrl + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
             document.getElementById('videoModal').style.display = 'flex';
         }
 
