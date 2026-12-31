@@ -77,7 +77,7 @@
                 </div>
             </div>
 
-            <!-- VİDEO 1 (Senin YouTube Videon Eklendi) -->
+            <!-- VİDEO 1 -->
             <div class="card" data-tur="video" data-ders="matematik" style="display: none;">
                 <div>
                     <span class="badge badge-video">Matematik Video • 5. Sınıf</span>
@@ -85,7 +85,7 @@
                     <p class="card-desc">Çokgenler, köşegen çizimi ve temel elemanlar detaylı video anlatımı.</p>
                 </div>
                 <div class="btn-group">
-                    <button class="btn btn-watch" onclick="openYouTube('Çokgenler Konu Anlatımı', 'https://youtube.com/shorts/c9QCXFj_hKw?feature=share')">▶️ İzle</button>
+                    <button class="btn btn-watch" onclick="openYouTube('Çokgenler Konu Anlatımı', 'c9QCXFj_hKw')">▶️ İzle</button>
                 </div>
             </div>
 
@@ -147,18 +147,16 @@
         }
 
         function openYouTube(title, url) {
-            let videoId = "";
+            let videoId = url;
             if (url.includes("/shorts/")) {
                 videoId = url.split("/shorts/")[1].split("?")[0];
             } else if (url.includes("youtu.be/")) {
                 videoId = url.split("youtu.be/")[1].split("?")[0];
             } else if (url.includes("v=")) {
                 videoId = url.split("v=")[1].split("&")[0];
-            } else {
-                videoId = url;
             }
             document.getElementById('videoTitle').innerText = title;
-            document.getElementById('playerBox').innerHTML = `<iframe src="https://youtube.com{videoId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            document.getElementById('playerBox').innerHTML = '<iframe src="https://youtube.com' + videoId + '?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
             document.getElementById('videoModal').style.display = 'flex';
         }
 
