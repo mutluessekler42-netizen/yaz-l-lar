@@ -5,40 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ortaokul Eğitim ve Video Arşivi</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; color: #333; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
-        header { background: #2c3e50; color: white; text-align: center; padding: 2rem 1rem 1.5rem; }
-        header h1 { margin: 0; font-size: 2rem; }
-        header p { margin-top: 0.5rem; color: #bdc3c7; }
-        .main-tabs { display: flex; justify-content: center; gap: 15px; margin-top: 1.5rem; flex-wrap: wrap; }
-        .tab-btn { padding: 12px 28px; font-size: 1rem; font-weight: bold; border: 2px solid #3498db; border-radius: 30px; cursor: pointer; background: transparent; color: white; transition: 0.3s; }
-        .tab-btn.active, .tab-btn:hover { background: #3498db; }
-        .container { max-width: 1000px; width: 100%; margin: 2rem auto; padding: 0 1rem; box-sizing: border-box; flex: 1; }
-        .filter-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2rem; }
-        .filter-btn { padding: 10px 20px; border: none; background: #e0e6ed; color: #2c3e50; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .filter-btn:hover, .filter-btn.active { background: #2c3e50; color: white; }
-        .content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
-        .card:hover { transform: translateY(-5px); }
-        .badge { display: inline-block; background: #eaf2f8; color: #2980b9; padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; width: fit-content; }
-        .badge-video { background: #fdedec; color: #c0392b; }
-        .card-title { font-size: 1.2rem; margin: 0 0 10px; color: #2c3e50; }
-        .card-desc { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 20px; line-height: 1.4; }
-        .btn-group { display: flex; gap: 10px; }
-        .btn { flex: 1; text-align: center; padding: 10px; text-decoration: none; border-radius: 6px; font-size: 0.9rem; font-weight: bold; transition: 0.2s; cursor: pointer; border: none; }
-        .btn-view { background: #ecf0f1; color: #2c3e50; }
-        .btn-view:hover { background: #bdc3c7; }
-        .btn-download { background: #27ae60; color: white; }
-        .btn-download:hover { background: #219150; }
-        .btn-watch { background: #e74c3c; color: white; }
-        .btn-watch:hover { background: #c0392b; }
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 1rem; box-sizing: border-box; }
-        .modal-content { background: #1e272e; color: white; padding: 1.5rem; border-radius: 12px; max-width: 800px; width: 100%; position: relative; }
-        .close-modal { position: absolute; top: 10px; right: 18px; font-size: 2rem; font-weight: bold; color: #bdc3c7; cursor: pointer; }
-        .close-modal:hover { color: white; }
-        .video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-top: 10px; border-radius: 8px; background: black; }
-        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        .empty-message { text-align: center; color: #7f8c8d; font-size: 1.1rem; padding: 3rem 1rem; display: none; background: white; border-radius: 10px; }
-        footer { background: #2c3e50; color: #bdc3c7; text-align: center; padding: 1.5rem 1rem; margin-top: 3rem; font-size: 0.9rem; }
+        body{font-family:'Segoe UI',sans-serif;background:#f4f7f6;color:#333;margin:0;display:flex;flex-direction:column;min-height:100vh}
+        header{background:#2c3e50;color:#fff;text-align:center;padding:2rem 1rem 1.5rem}
+        header h1{margin:0;font-size:2rem}
+        header p{margin-top:.5rem;color:#bdc3c7}
+        .main-tabs{display:flex;justify-content:center;gap:15px;margin-top:1.5rem;flex-wrap:wrap}
+        .tab-btn{padding:12px 28px;font-size:1rem;font-weight:700;border:2px solid #3498db;border-radius:30px;cursor:pointer;background:0 0;color:#fff;transition:.3s}
+        .tab-btn.active,.tab-btn:hover{background:#3498db}
+        .container{max-width:1000px;width:100%;margin:2rem auto;padding:0 1rem;box-sizing:border-box;flex:1}
+        .filter-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:2rem}
+        .filter-btn{padding:10px 20px;border:none;background:#e0e6ed;color:#2c3e50;border-radius:20px;cursor:pointer;font-weight:700;transition:.3s}
+        .filter-btn.active,.filter-btn:hover{background:#2c3e50;color:#fff}
+        .content-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+        .card{background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 4px 6px rgba(0,0,0,.05);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+        .card:hover{transform:translateY(-5px)}
+        .badge{display:inline-block;background:#eaf2f8;color:#2980b9;padding:4px 10px;border-radius:5px;font-size:.8rem;font-weight:700;margin-bottom:10px;width:fit-content}
+        .badge-video{background:#fdedec;color:#c0392b}
+        .card-title{font-size:1.2rem;margin:0 0 10px;color:#2c3e50}
+        .card-desc{font-size:.9rem;color:#7f8c8d;margin-bottom:20px;line-height:1.4}
+        .btn-group{display:flex;gap:10px}
+        .btn{flex:1;text-align:center;padding:10px;text-decoration:none;border-radius:6px;font-size:.9rem;font-weight:700;transition:.2s;cursor:pointer;border:none}
+        .btn-view{background:#ecf0f1;color:#2c3e50}
+        .btn-download{background:#27ae60;color:#fff}
+        .btn-watch{background:#e74c3c;color:#fff}
+        .btn-solution{background:#8e44ad;color:#fff;width:100%;margin-top:10px}
+        .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.85);justify-content:center;align-items:center;padding:1rem;box-sizing:border-box}
+        .modal-content{background:#1e272e;color:#fff;padding:1.5rem;border-radius:12px;max-width:800px;width:100%;position:relative}
+        .close-modal{position:absolute;top:10px;right:18px;font-size:2rem;font-weight:700;color:#bdc3c7;cursor:pointer}
+        .video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin-top:10px;border-radius:8px;background:#000}
+        .video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+        .empty-message{text-align:center;color:#7f8c8d;font-size:1.1rem;padding:3rem 1rem;display:none;background:#fff;border-radius:10px}
+        footer{background:#2c3e50;color:#bdc3c7;text-align:center;padding:1.5rem 1rem;margin-top:3rem;font-size:.9rem}
     </style>
 </head>
 <body>
@@ -64,28 +61,31 @@
 
         <div class="content-grid" id="contentContainer">
             
-            <!-- YAZILI 1 -->
+            <!-- YAZILI 1 + CEVAPLI VİDEOSU -->
             <div class="card" data-tur="yazili" data-ders="matematik">
                 <div>
                     <span class="badge">Matematik • 5. Sınıf</span>
                     <h3 class="card-title">5. Sınıf 1. Dönem 2. Ortak Yazılı</h3>
                     <p class="card-desc">Doğal sayılar, dört işlem problemleri, çokgenler ve çember konularını kapsayan 5. senaryo yazılı kağıdı.</p>
                 </div>
-                <div class="btn-group">
-                    <a href="matematik-5-1-2.pdf" target="_blank" class="btn btn-view">👁️ Aç</a>
-                    <a href="matematik-5-1-2.pdf" download class="btn btn-download">⬇️ İndir</a>
+                <div>
+                    <div class="btn-group">
+                        <a href="matematik-5-1-2.pdf" target="_blank" class="btn btn-view">👁️ Aç</a>
+                        <a href="matematik-5-1-2.pdf" download class="btn btn-download">⬇️ İndir</a>
+                    </div>
+                    <button class="btn btn-solution" onclick="openYouTube('5. Sınıf Matematik 1. Dönem 2. Yazılı Cevaplı Videosu', 'uVXbb9B0B64')">🎥 Cevaplı Videosu</button>
                 </div>
             </div>
 
-            <!-- VİDEO 1 -->
+            <!-- KONU ANLATIMI VİDEOSU 1 -->
             <div class="card" data-tur="video" data-ders="matematik" style="display: none;">
                 <div>
                     <span class="badge badge-video">Matematik Video • 5. Sınıf</span>
-                    <h3 class="card-title">Çokgenler Konu Anlatımı</h3>
-                    <p class="card-desc">Çokgenler, köşegen çizimi ve temel elemanlar detaylı video anlatımı.</p>
+                    <h3 class="card-title">1. Dönem 2. Yazılı Tüm Konular Konu Anlatımı</h3>
+                    <p class="card-desc">5. Sınıf Matematik 1. dönem 2. yazılı sınavında çıkacak tüm konuların özet anlatımı.</p>
                 </div>
                 <div class="btn-group">
-                    <button class="btn btn-watch" onclick="openYouTube('Çokgenler Konu Anlatımı', 'c9QCXFj_hKw')">▶️ İzle</button>
+                    <button class="btn btn-watch" onclick="openYouTube('1. Dönem 2. Yazılı Tüm Konular Konu Anlatımı', 'ptyAkaQAaLI')">▶️ İzle</button>
                 </div>
             </div>
 
@@ -96,7 +96,6 @@
         </div>
     </div>
 
-    <!-- YouTube Oynatıcı Penceresi -->
     <div id="videoModal" class="modal" onclick="closeVideo(event)">
         <div class="modal-content">
             <span class="close-modal" onclick="forceCloseVideo()">&times;</span>
@@ -106,7 +105,7 @@
     </div>
 
     <footer>
-        <p>© 2026 Ortaokul Eğitim Arşivi • Tüm hakları saklıdır.</p>
+        <p>© 2027 Ortaokul Eğitim Arşivi • Tüm hakları saklıdır.</p>
     </footer>
 
     <script>
@@ -130,11 +129,9 @@
         function applyFilters() {
             let cards = document.querySelectorAll('.card');
             let visibleCount = 0;
-
             cards.forEach(card => {
                 let matchType = (card.getAttribute('data-tur') === currentCategory);
                 let matchSubject = (currentSubject === 'hepsi' || card.getAttribute('data-ders') === currentSubject);
-
                 if (matchType && matchSubject) {
                     card.style.display = 'flex';
                     visibleCount++;
@@ -142,23 +139,17 @@
                     card.style.display = 'none';
                 }
             });
-
             document.getElementById('emptyMessage').style.display = (visibleCount === 0) ? 'block' : 'none';
         }
 
         function openYouTube(title, url) {
             let videoId = url;
-            if (url.includes("/shorts/")) {
-                videoId = url.split("/shorts/")[1].split("?")[0];
-            } else if (url.includes("youtu.be/")) {
-                videoId = url.split("youtu.be/")[1].split("?")[0];
-            } else if (url.includes("v=")) {
-                videoId = url.split("v=")[1].split("&")[0];
-            }
+            if (url.includes("/shorts/")) videoId = url.split("/shorts/")[1].split("?")[0];
+            else if (url.includes("youtu.be/")) videoId = url.split("youtu.be/")[1].split("?")[0];
+            else if (url.includes("v=")) videoId = url.split("v=")[1].split("&")[0];
             document.getElementById('videoTitle').innerText = title;
             let domain = "https://www." + "youtube" + ".com/embed/";
-            let fullUrl = domain + videoId + "?autoplay=1";
-            document.getElementById('playerBox').innerHTML = '<iframe src="' + fullUrl + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+            document.getElementById('playerBox').innerHTML = '<iframe src="' + domain + videoId + '?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
             document.getElementById('videoModal').style.display = 'flex';
         }
 
@@ -168,9 +159,7 @@
         }
 
         function closeVideo(event) {
-            if (event.target.id === 'videoModal') {
-                forceCloseVideo();
-            }
+            if (event.target.id === 'videoModal') forceCloseVideo();
         }
     </script>
 
